@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* ===== Custom Design Tokens ===== */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: oklch(0.97 0.02 270);
+  --color-brand-100: oklch(0.93 0.04 270);
+  --color-brand-200: oklch(0.86 0.08 270);
+  --color-brand-300: oklch(0.76 0.12 270);
+  --color-brand-400: oklch(0.65 0.18 270);
+  --color-brand-500: oklch(0.55 0.22 270);
+  --color-brand-600: oklch(0.47 0.22 270);
+  --color-brand-700: oklch(0.40 0.19 270);
+
+  --color-surface-0: oklch(0.13 0.015 270);
+  --color-surface-1: oklch(0.17 0.015 270);
+  --color-surface-2: oklch(0.21 0.015 270);
+  --color-surface-3: oklch(0.25 0.015 270);
+
+  --color-accent-cyan: oklch(0.78 0.15 195);
+  --color-accent-emerald: oklch(0.72 0.17 160);
+  --color-accent-rose: oklch(0.68 0.18 10);
+}
+
+/* ===== Base Styles ===== */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface-0);
+  color: oklch(0.92 0.01 270);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.35 0.02 270);
+  border-radius: 999px;
+}
+
+/* ===== Shimmer animation for skeleton loaders ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-2) 25%,
+    var(--color-surface-3) 50%,
+    var(--color-surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+/* ===== Glow pulse for the primary CTA ===== */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px oklch(0.55 0.22 270 / 0.3); }
+  50%      { box-shadow: 0 0 35px oklch(0.55 0.22 270 / 0.55); }
+}
+
+.glow-cta {
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+/* ===== Fade-in-up entrance ===== */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out both;
+}
